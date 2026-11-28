@@ -563,6 +563,48 @@ Both are worth addressing before running this at volume.
 
 ---
 
+## Enterprise System Integration & Validation Dispatcher
+
+The `EnterpriseSystemIntegrator` enables validating, sanitizing, and dispatching analytics and telemetry payloads to enterprise systems (CRM webhooks, ticketing services, telephony event streams, and enterprise data platforms). It enforces payload size boundaries, required attribute checks, and PII guardrails before transmitting data.
+
+### Runnable Example
+
+```typescript
+import { EnterpriseSystemIntegrator } from 'pulsenet';
+
+const integrator = new EnterpriseSystemIntegrator();
+
+// Register target enterprise endpoint
+integrator.registerIntegration({
+  system: 'crm',
+  endpoint: 'https://crm.internal/api/v1/telemetry',
+  apiKey: process.env.CRM_API_KEY,
+  requiredFields: ['tenantId', 'activeAgents'],
+  maxPayloadBytes: 32768,
+  allowPii: false,
+});
+
+// Validate and dispatch
+const payload = {
+  tenantId: 'enterprise-org-101',
+  activeAgents: 8,
+  metrics: { containmentRate: 0.92, p95LatencyMs: 380 },
+};
+
+const validation = integrator.validatePayload('crm', payload);
+if (validation.valid) {
+  const result = await integrator.dispatch('crm', payload);
+  console.log('Dispatched successfully:', result.success);
+}
+```
+
+### Operational Limits
+- **Payload Size**: Default 32 KB per dispatch (configurable up to memory limits).
+- **PII Guardrail**: Scans string attributes against email and phone number patterns; records containing unmasked PII are rejected before transmission when `allowPii: false`.
+- **Delivery**: Synchronous request with configurable timeout (default 5000ms); upstream failures record failure counts and return clear HTTP or timeout status codes.
+
+---
+
 ## Author & Support
 
 **Soumya Debnath**

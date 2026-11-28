@@ -66,4 +66,47 @@ declare class FederatedAggregator {
     addPeer(channel: RTCDataChannel): void;
 }
 
-export { type DeliveryStatus, FederatedAggregator, PulseNet, type PulseNetOptions };
+type EnterpriseSystemType = 'crm' | 'ticketing' | 'telephony' | 'data_platform';
+interface EnterpriseIntegrationConfig {
+    system: EnterpriseSystemType;
+    endpoint: string;
+    apiKey?: string;
+    maxPayloadBytes?: number;
+    requiredFields?: string[];
+    allowPii?: boolean;
+    timeoutMs?: number;
+    customHeaders?: Record<string, string>;
+    transportFn?: (url: string, body: string, headers: Record<string, string>, timeoutMs: number) => Promise<{
+        ok: boolean;
+        status: number;
+        text?: string;
+    }>;
+}
+interface ValidationResult {
+    valid: boolean;
+    errors: string[];
+    sanitizedPayload?: Record<string, unknown>;
+}
+interface DispatchResult {
+    success: boolean;
+    system: EnterpriseSystemType;
+    status: number;
+    message: string;
+    attemptedAt: number;
+}
+interface IntegrationStats {
+    dispatchedCount: number;
+    failureCount: number;
+    lastAttemptAt?: number;
+}
+declare class EnterpriseSystemIntegrator {
+    private configs;
+    private stats;
+    registerIntegration(config: EnterpriseIntegrationConfig): void;
+    getIntegration(system: EnterpriseSystemType): EnterpriseIntegrationConfig | undefined;
+    getStats(system: EnterpriseSystemType): IntegrationStats | undefined;
+    validatePayload(system: EnterpriseSystemType, payload: unknown): ValidationResult;
+    dispatch(system: EnterpriseSystemType, payload: unknown): Promise<DispatchResult>;
+}
+
+export { type DeliveryStatus, type DispatchResult, type EnterpriseIntegrationConfig, EnterpriseSystemIntegrator, type EnterpriseSystemType, FederatedAggregator, type IntegrationStats, PulseNet, type PulseNetOptions, type ValidationResult };

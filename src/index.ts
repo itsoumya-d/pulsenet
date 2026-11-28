@@ -6,3 +6,11 @@
 export { PulseNet } from './pulsenet';
 export type { PulseNetOptions, DeliveryStatus } from './types';
 export { FederatedAggregator } from './federated-aggregator';
+export { EnterpriseSystemIntegrator } from './enterprise-integration';
+export type {
+  EnterpriseSystemType,
+  EnterpriseIntegrationConfig,
+  ValidationResult,
+  DispatchResult,
+  IntegrationStats,
+} from './enterprise-integration';
