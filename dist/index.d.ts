@@ -109,4 +109,70 @@ declare class EnterpriseSystemIntegrator {
     dispatch(system: EnterpriseSystemType, payload: unknown): Promise<DispatchResult>;
 }
 
-export { type DeliveryStatus, type DispatchResult, type EnterpriseIntegrationConfig, EnterpriseSystemIntegrator, type EnterpriseSystemType, FederatedAggregator, type IntegrationStats, PulseNet, type PulseNetOptions, type ValidationResult };
+type QualityRuleType = 'not_null' | 'range' | 'regex';
+interface QualityRule {
+    field: string;
+    rule: QualityRuleType;
+    min?: number;
+    max?: number;
+    pattern?: string;
+    errorMessage: string;
+}
+interface QuarantinedRecord {
+    record: Record<string, unknown>;
+    errors: string[];
+    quarantinedAt: string;
+}
+interface EnrichedRecord extends Record<string, unknown> {
+    _ingestedAt: string;
+    _batchId: string;
+}
+interface PipelineValidationResult {
+    validRecords: EnrichedRecord[];
+    quarantinedRecords: QuarantinedRecord[];
+    totalProcessed: number;
+    quarantinedCount: number;
+}
+interface ScdRecord {
+    id: string;
+    entityKey: string;
+    attributes: Record<string, unknown>;
+    version: number;
+    effectiveFrom: string;
+    effectiveTo: string | null;
+    isCurrent: boolean;
+    recordHash: string;
+    _ingestedAt: string;
+    _batchId: string;
+}
+interface DeltaTablePlan {
+    tableName: string;
+    partitionBy: string[];
+    optimizeTarget: 'Z_ORDER' | 'LIQUID_CLUSTERING';
+    zOrderColumns: string[];
+    vacuumRetentionHours: number;
+}
+interface TableMaintenanceStats {
+    totalFiles: number;
+    fragmentedFiles: number;
+    oldestFileHours: number;
+}
+interface MaintenanceDirectives {
+    tableName: string;
+    shouldOptimize: boolean;
+    optimizeCommand?: string;
+    shouldVacuum: boolean;
+    vacuumCommand?: string;
+    diagnostics: string[];
+}
+declare function computeRecordHash(attributes: Record<string, unknown>, fields: string[]): string;
+declare class LakehouseQualityPipeline {
+    private rules;
+    private plan?;
+    constructor(rules?: QualityRule[], plan?: DeltaTablePlan);
+    validateAndEnrich(records: unknown[], batchId: string, timestamp?: string): PipelineValidationResult;
+    processScdType2(existingDimension: ScdRecord[], incomingRecords: Record<string, unknown>[], keyField: string, trackFields: string[], batchId: string, timestamp?: string): ScdRecord[];
+    generateMaintenancePlan(stats: TableMaintenanceStats): MaintenanceDirectives;
+}
+
+export { type DeliveryStatus, type DeltaTablePlan, type DispatchResult, type EnrichedRecord, type EnterpriseIntegrationConfig, EnterpriseSystemIntegrator, type EnterpriseSystemType, FederatedAggregator, type IntegrationStats, LakehouseQualityPipeline, type MaintenanceDirectives, type PipelineValidationResult, PulseNet, type PulseNetOptions, type QualityRule, type QualityRuleType, type QuarantinedRecord, type ScdRecord, type TableMaintenanceStats, type ValidationResult, computeRecordHash };

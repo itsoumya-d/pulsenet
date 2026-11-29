@@ -14,3 +14,15 @@ export type {
   DispatchResult,
   IntegrationStats,
 } from './enterprise-integration';
+export { LakehouseQualityPipeline, computeRecordHash } from './lakehouse-pipeline';
+export type {
+  QualityRuleType,
+  QualityRule,
+  QuarantinedRecord,
+  EnrichedRecord,
+  PipelineValidationResult,
+  ScdRecord,
+  DeltaTablePlan,
+  TableMaintenanceStats,
+  MaintenanceDirectives,
+} from './lakehouse-pipeline';
