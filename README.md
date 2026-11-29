@@ -605,6 +605,66 @@ if (validation.valid) {
 
 ---
 
+## Lakehouse Ingestion & SCD Quality Pipeline
+
+PulseNet provides `LakehouseQualityPipeline` for production data platform integration: data quality validation gates, audit column stamping, Slowly Changing Dimensions (SCD Type 2) tracking with deterministic hashing, and Delta table maintenance planning.
+
+### Features
+- **Quality Gates**: Rule-based validation supporting `not_null`, `range` (min/max numeric limits), and `regex` patterns with automatic quarantine routing for failed rows.
+- **Audit Enrichment**: Automatically injects `_ingestedAt` (ISO-8601 timestamp) and `_batchId` onto all ingested records.
+- **SCD Type 2 Versioning**: Immutably tracks dimension attribute changes over time, expiring previous active records (`effectiveTo = timestamp`, `isCurrent = false`) and creating new active records (`version = N+1`, `effectiveTo = null`, `isCurrent = true`). Identical records are no-ops.
+- **Maintenance Directives**: Analyzes table fragmentation and file ages to generate actionable `OPTIMIZE ... ZORDER BY` and `VACUUM` execution commands based on retention policies.
+
+### Example
+
+```typescript
+import { LakehouseQualityPipeline } from 'pulsenet';
+
+const pipeline = new LakehouseQualityPipeline(
+  [
+    { field: 'userId', rule: 'not_null', errorMessage: 'userId required' },
+    { field: 'latencyMs', rule: 'range', min: 0, max: 10000, errorMessage: 'latency out of range' },
+  ],
+  {
+    tableName: 'gold_analytics_sessions',
+    partitionBy: ['region'],
+    optimizeTarget: 'Z_ORDER',
+    zOrderColumns: ['userId', 'eventDate'],
+    vacuumRetentionHours: 168,
+  }
+);
+
+// 1. Data quality validation
+const { validRecords, quarantinedRecords } = pipeline.validateAndEnrich(
+  [{ userId: 'usr-1', latencyMs: 120 }],
+  'batch-2026-11-29-01'
+);
+
+// 2. SCD Type 2 dimension versioning
+const updatedDimension = pipeline.processScdType2(
+  [],
+  [{ userId: 'usr-1', tier: 'premium', region: 'APAC' }],
+  'userId',
+  ['tier', 'region'],
+  'batch-2026-11-29-01'
+);
+
+// 3. Delta maintenance recommendation
+const directives = pipeline.generateMaintenancePlan({
+  totalFiles: 200,
+  fragmentedFiles: 55,
+  oldestFileHours: 250,
+});
+console.log(directives.optimizeCommand); // OPTIMIZE gold_analytics_sessions ZORDER BY (userId, eventDate)
+console.log(directives.vacuumCommand);   // VACUUM gold_analytics_sessions RETAIN 168 HOURS
+```
+
+### Operational Limits
+- **In-Memory Transformation**: Intended for batch and micro-batch stream validation payloads prior to Delta Lake lakehouse ingestion or within Node runtime workers.
+- **SCD Invariants**: Key fields must be non-null and scalar (string or number). Tracked fields must contain at least one field.
+
+---
+
 ## Author & Support
 
 **Soumya Debnath**
