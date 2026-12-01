@@ -665,6 +665,46 @@ console.log(directives.vacuumCommand);   // VACUUM gold_analytics_sessions RETAI
 
 ---
 
+## Output Verification & Repair Loop
+
+`PulseNetPayload` outputs can be checked against a declarative rubric (`rubric.json`) before dispatch or persistence. Mechanical defects (casing/whitespace in `appId`, missing empty maps, clamped out-of-range metrics, reversed period bounds) are repaired deterministically up to **3 rounds** and recorded one JSON object per line (`.jsonl`). Non-mechanical faults (empty `appId`, PII/email keys in URLs, inverted timing quantiles `p50 > p95`) are **never guessed** — they are left untouched and surfaced in `humanReport`.
+
+### Verification Rubric (`rubric.json`, Pass Threshold: `80 / 100`)
+
+| Check ID | Weight | Threshold | Kind | Rule |
+|---|---|---|---|---|
+| `app_id_format` | `15` | `1` | `mechanical` | `appId` is trimmed lowercase matching `^[a-z0-9][a-z0-9_-]*$` |
+| `required_containers` | `20` | `1` | `mechanical` | `period`, `sessions`, `pageViews`, `events`, `timing`, `referrers`, and `devices` are valid objects |
+| `numeric_bounds` | `25` | `1` | `mechanical` | `bounceRate` in `[0, 1]`, `noiseLevel >= 0`, `avgDurationSec >= 0`, non-negative finite map counts |
+| `period_bounds` | `15` | `1` | `mechanical` | `period.start` and `period.end` are positive finite numbers with `start <= end` |
+| `telemetry_semantics` | `25` | `1` | `non_mechanical` | Non-empty `appId`, no PII/email keys in telemetry paths, valid timing order `p50 <= p95 <= p99`, finite sessions |
+
+### Before / After Repair Example
+
+```ts
+import { verifyAndRepairLoop } from 'pulsenet';
+
+const broken = {
+  appId: '  ShopFront_App  ',
+  period: { start: 1735689600000, end: 1735686000000 },
+  pageViews: { '/home': 42, '/broken': -5 },
+  events: { click_cta: 9 },
+  sessions: { count: 10, avgDurationSec: -12, bounceRate: 1.35 },
+  timing: { pageLoad: { p50: 120, p95: 340, p99: 610 } },
+  referrers: undefined,
+  devices: null,
+  noiseLevel: -0.25,
+};
+
+const result = verifyAndRepairLoop(broken, { ledgerPath: 'logs/repair-ledger.jsonl' });
+// initialScore: 25 -> finalScore: 100 | passed: true | roundsExecuted: 1
+```
+
+**Before (`score: 25`, `passed: false`):** `app_id_format` (0/15), `required_containers` (0/20), `numeric_bounds` (0/25), `period_bounds` (0/15), `telemetry_semantics` (25/25).  
+**After Round 1 (`score: 100`, `passed: true`):** `appId` -> `"shopfront_app"`, missing `referrers`/`devices` -> `{}`, `bounceRate` clamped `1.35` -> `1`, `avgDurationSec` -> `0`, `noiseLevel` -> `0`, negative pageView -> `0`, reversed `period` swapped (`1735686000000 <= 1735689600000`), and one audit line written to `logs/repair-ledger.jsonl`.
+
+---
+
 ## Author & Support
 
 **Soumya Debnath**
