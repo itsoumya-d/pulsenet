@@ -4,6 +4,28 @@ interface PulseNetOptions {
     flushInterval?: number;
     debug?: boolean;
 }
+interface PulseNetPayload {
+    appId: string;
+    period: {
+        start: number;
+        end: number;
+    };
+    pageViews: Record<string, number>;
+    events: Record<string, number>;
+    sessions: {
+        count: number;
+        avgDurationSec: number;
+        bounceRate: number;
+    };
+    timing: Record<string, {
+        p50: number;
+        p95: number;
+        p99: number;
+    }>;
+    referrers: Record<string, number>;
+    devices: Record<string, number>;
+    noiseLevel: number;
+}
 /** Cumulative per-instance outcomes. Beacon acceptance is not delivery proof. */
 interface DeliveryStatus {
     pendingPayloads: number;
@@ -175,4 +197,86 @@ declare class LakehouseQualityPipeline {
     generateMaintenancePlan(stats: TableMaintenanceStats): MaintenanceDirectives;
 }
 
-export { type DeliveryStatus, type DeltaTablePlan, type DispatchResult, type EnrichedRecord, type EnterpriseIntegrationConfig, EnterpriseSystemIntegrator, type EnterpriseSystemType, FederatedAggregator, type IntegrationStats, LakehouseQualityPipeline, type MaintenanceDirectives, type PipelineValidationResult, PulseNet, type PulseNetOptions, type QualityRule, type QualityRuleType, type QuarantinedRecord, type ScdRecord, type TableMaintenanceStats, type ValidationResult, computeRecordHash };
+type CheckKind = 'mechanical' | 'non_mechanical';
+type RubricCheckId = 'app_id_format' | 'required_containers' | 'numeric_bounds' | 'period_bounds' | 'telemetry_semantics';
+interface RubricCheck {
+    id: RubricCheckId;
+    description: string;
+    weight: number;
+    threshold: number;
+    kind: CheckKind;
+}
+interface RubricConfig {
+    passThreshold: number;
+    maxRounds: number;
+    checks: RubricCheck[];
+}
+interface CheckEvaluation {
+    id: RubricCheckId;
+    description: string;
+    kind: CheckKind;
+    weight: number;
+    threshold: number;
+    value: number;
+    score: number;
+    passed: boolean;
+    reason: string;
+}
+interface VerifyResult {
+    score: number;
+    passThreshold: number;
+    passed: boolean;
+    checks: CheckEvaluation[];
+    mechanicalFailures: CheckEvaluation[];
+    nonMechanicalFailures: CheckEvaluation[];
+}
+interface RepairResult {
+    payload: PulseNetPayload;
+    appliedFixes: string[];
+    humanReport: string[];
+    modified: boolean;
+}
+interface LedgerEntry {
+    round: number;
+    timestamp: string;
+    scoreBefore: number;
+    scoreAfter: number;
+    passed: boolean;
+    appliedFixes: string[];
+    humanReport: string[];
+    checkResults: Array<{
+        id: RubricCheckId;
+        passed: boolean;
+        score: number;
+        kind: CheckKind;
+        reason: string;
+    }>;
+}
+interface VerifyAndRepairOptions {
+    rubric?: RubricConfig;
+    rubricPath?: string;
+    ledgerPath?: string;
+    maxRounds?: number;
+}
+interface LoopResult {
+    payload: PulseNetPayload;
+    initialScore: number;
+    finalScore: number;
+    passed: boolean;
+    roundsExecuted: number;
+    requiresHumanReview: boolean;
+    humanReport: string[];
+    appliedFixes: string[];
+    verifyResult: VerifyResult;
+    ledger: LedgerEntry[];
+}
+declare const DEFAULT_RUBRIC_PATH = "rubric.json";
+declare function validateRubric(config: RubricConfig): RubricConfig;
+declare function loadRubric(rubricPath?: string): RubricConfig;
+declare function verifyPayload(payload: PulseNetPayload, rubric?: RubricConfig): VerifyResult;
+declare function repairPayload(payload: PulseNetPayload, verifyResult: VerifyResult): RepairResult;
+declare function formatLedgerEntry(entry: LedgerEntry): string;
+declare function appendLedgerLine(ledgerPath: string, entry: LedgerEntry): void;
+declare function verifyAndRepairLoop(payload: PulseNetPayload, options?: VerifyAndRepairOptions): LoopResult;
+
+export { type CheckEvaluation, type CheckKind, DEFAULT_RUBRIC_PATH, type DeliveryStatus, type DeltaTablePlan, type DispatchResult, type EnrichedRecord, type EnterpriseIntegrationConfig, EnterpriseSystemIntegrator, type EnterpriseSystemType, FederatedAggregator, type IntegrationStats, LakehouseQualityPipeline, type LedgerEntry, type LoopResult, type MaintenanceDirectives, type PipelineValidationResult, PulseNet, type PulseNetOptions, type QualityRule, type QualityRuleType, type QuarantinedRecord, type RepairResult, type RubricCheck, type RubricCheckId, type RubricConfig, type ScdRecord, type TableMaintenanceStats, type ValidationResult, type VerifyAndRepairOptions, type VerifyResult, appendLedgerLine, computeRecordHash, formatLedgerEntry, loadRubric, repairPayload, validateRubric, verifyAndRepairLoop, verifyPayload };

@@ -1,0 +1,41 @@
+{
+  "passThreshold": 80,
+  "maxRounds": 3,
+  "checks": [
+    {
+      "id": "app_id_format",
+      "description": "appId must be trimmed lowercase slug matching ^[a-z0-9][a-z0-9_-]*$",
+      "weight": 15,
+      "threshold": 1,
+      "kind": "mechanical"
+    },
+    {
+      "id": "required_containers",
+      "description": "period, sessions, pageViews, events, timing, referrers, and devices must be present objects",
+      "weight": 20,
+      "threshold": 1,
+      "kind": "mechanical"
+    },
+    {
+      "id": "numeric_bounds",
+      "description": "bounceRate in [0, 1], noiseLevel >= 0, avgDurationSec >= 0, and non-negative finite map counts",
+      "weight": 25,
+      "threshold": 1,
+      "kind": "mechanical"
+    },
+    {
+      "id": "period_bounds",
+      "description": "period.start and period.end must be positive finite numbers with start <= end",
+      "weight": 15,
+      "threshold": 1,
+      "kind": "mechanical"
+    },
+    {
+      "id": "telemetry_semantics",
+      "description": "non-empty appId, no PII/email keys in telemetry paths, valid timing p50 <= p95 <= p99, and no NaN values",
+      "weight": 25,
+      "threshold": 1,
+      "kind": "non_mechanical"
+    }
+  ]
+}

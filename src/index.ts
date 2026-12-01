@@ -26,3 +26,25 @@ export type {
   TableMaintenanceStats,
   MaintenanceDirectives,
 } from './lakehouse-pipeline';
+export {
+  DEFAULT_RUBRIC_PATH,
+  validateRubric,
+  loadRubric,
+  verifyPayload,
+  repairPayload,
+  formatLedgerEntry,
+  appendLedgerLine,
+  verifyAndRepairLoop,
+} from './verify-repair';
+export type {
+  CheckKind,
+  RubricCheckId,
+  RubricCheck,
+  RubricConfig,
+  CheckEvaluation,
+  VerifyResult,
+  RepairResult,
+  LedgerEntry,
+  VerifyAndRepairOptions,
+  LoopResult,
+} from './verify-repair';
