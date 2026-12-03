@@ -322,4 +322,91 @@ declare class DataGovernanceAuditor {
 }
 declare function auditPipelineGovernance(records: Record<string, unknown>[], lineage: LineageMetadata, options: GovernanceAuditOptions): Promise<GovernanceAuditReport>;
 
-export { type CheckEvaluation, type CheckKind, DEFAULT_RUBRIC_PATH, type DataClassification, DataGovernanceAuditor, type DeliveryStatus, type DeltaTablePlan, type DispatchResult, type EnrichedRecord, type EnterpriseIntegrationConfig, EnterpriseSystemIntegrator, type EnterpriseSystemType, FederatedAggregator, type GovernanceAuditOptions, type GovernanceAuditReport, type GovernanceFinding, type GovernancePolicy, type IntegrationStats, LakehouseQualityPipeline, type LedgerEntry, type LineageMetadata, type LoopResult, type MaintenanceDirectives, type PipelineValidationResult, type PolicyLoaderFn, PulseNet, type PulseNetOptions, type QualityRule, type QualityRuleType, type QuarantinedRecord, type RepairResult, type RubricCheck, type RubricCheckId, type RubricConfig, type ScdRecord, type TableMaintenanceStats, type ValidationResult, type VerifyAndRepairOptions, type VerifyResult, appendLedgerLine, auditPipelineGovernance, computeRecordHash, formatLedgerEntry, loadRubric, repairPayload, validateRubric, verifyAndRepairLoop, verifyPayload };
+type StoreKind = 'warehouse' | 'vector_store' | 'metadata_store' | 'object_store';
+type EtlErrorCode = 'INVALID_INPUT' | 'CYCLE_DETECTED' | 'DATASET_NOT_FOUND' | 'STAGE_TIMEOUT' | 'STAGE_FAILED' | 'CHECKPOINT_ERROR';
+declare class EtlPipelineError extends Error {
+    readonly code: EtlErrorCode;
+    readonly stageId?: string;
+    constructor(code: EtlErrorCode, message: string, stageId?: string);
+}
+interface CatalogDataset {
+    datasetId: string;
+    storeKind: StoreKind;
+    sourceUri: string;
+    owner: string;
+    tags: string[];
+    schemaFields: string[];
+    upstreamIds?: string[];
+    description?: string;
+}
+interface DiscoveryQuery {
+    text?: string;
+    storeKind?: StoreKind;
+    tag?: string;
+    field?: string;
+    limit?: number;
+}
+interface LineageImpactReport {
+    datasetId: string;
+    upstream: string[];
+    downstream: string[];
+    lineageEdges: Array<{
+        from: string;
+        to: string;
+    }>;
+}
+interface DeadLetterEntry<T = unknown> {
+    stageId: string;
+    record: T;
+    error: string;
+}
+interface EtlStage<T = Record<string, unknown>> {
+    stageId: string;
+    maxRetries?: number;
+    transform: (record: T, batchIndex: number) => Promise<T> | T;
+}
+interface CheckpointState<T = Record<string, unknown>> {
+    completedStageIndex: number;
+    records: T[];
+}
+interface CheckpointStore<T = Record<string, unknown>> {
+    load: (runId: string) => Promise<CheckpointState<T> | null> | CheckpointState<T> | null;
+    save: (runId: string, state: CheckpointState<T>) => Promise<void> | void;
+}
+interface FaultTolerantEtlOptions<T = Record<string, unknown>> {
+    runId: string;
+    datasetId: string;
+    records: T[];
+    stages: EtlStage<T>[];
+    checkpointStore?: CheckpointStore<T>;
+    timeoutMs?: number;
+    isolateRecordFailures?: boolean;
+}
+interface EtlExecutionReport<T = Record<string, unknown>> {
+    runId: string;
+    datasetId: string;
+    status: 'completed';
+    inputCount: number;
+    processedCount: number;
+    deadLetterCount: number;
+    outputRecords: T[];
+    deadLetters: DeadLetterEntry<T>[];
+    resumedStagesSkipped: number;
+    executedStages: string[];
+    elapsedMs: number;
+}
+declare class DataDiscoveryCatalog {
+    private datasets;
+    register(dataset: CatalogDataset): CatalogDataset;
+    private hasUpstream;
+    search(query?: DiscoveryQuery): CatalogDataset[];
+    traceLineage(datasetId: string): LineageImpactReport;
+}
+declare class InMemoryCheckpointStore<T = Record<string, unknown>> implements CheckpointStore<T> {
+    private map;
+    load(runId: string): CheckpointState<T> | null;
+    save(runId: string, state: CheckpointState<T>): void;
+}
+declare function runFaultTolerantEtlPipeline<T = Record<string, unknown>>(options: FaultTolerantEtlOptions<T>): Promise<EtlExecutionReport<T>>;
+
+export { type CatalogDataset, type CheckEvaluation, type CheckKind, type CheckpointState, type CheckpointStore, DEFAULT_RUBRIC_PATH, type DataClassification, DataDiscoveryCatalog, DataGovernanceAuditor, type DeadLetterEntry, type DeliveryStatus, type DeltaTablePlan, type DiscoveryQuery, type DispatchResult, type EnrichedRecord, type EnterpriseIntegrationConfig, EnterpriseSystemIntegrator, type EnterpriseSystemType, type EtlErrorCode, type EtlExecutionReport, EtlPipelineError, type EtlStage, type FaultTolerantEtlOptions, FederatedAggregator, type GovernanceAuditOptions, type GovernanceAuditReport, type GovernanceFinding, type GovernancePolicy, InMemoryCheckpointStore, type IntegrationStats, LakehouseQualityPipeline, type LedgerEntry, type LineageImpactReport, type LineageMetadata, type LoopResult, type MaintenanceDirectives, type PipelineValidationResult, type PolicyLoaderFn, PulseNet, type PulseNetOptions, type QualityRule, type QualityRuleType, type QuarantinedRecord, type RepairResult, type RubricCheck, type RubricCheckId, type RubricConfig, type ScdRecord, type StoreKind, type TableMaintenanceStats, type ValidationResult, type VerifyAndRepairOptions, type VerifyResult, appendLedgerLine, auditPipelineGovernance, computeRecordHash, formatLedgerEntry, loadRubric, repairPayload, runFaultTolerantEtlPipeline, validateRubric, verifyAndRepairLoop, verifyPayload };
