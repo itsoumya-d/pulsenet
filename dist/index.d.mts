@@ -279,4 +279,47 @@ declare function formatLedgerEntry(entry: LedgerEntry): string;
 declare function appendLedgerLine(ledgerPath: string, entry: LedgerEntry): void;
 declare function verifyAndRepairLoop(payload: PulseNetPayload, options?: VerifyAndRepairOptions): LoopResult;
 
-export { type CheckEvaluation, type CheckKind, DEFAULT_RUBRIC_PATH, type DeliveryStatus, type DeltaTablePlan, type DispatchResult, type EnrichedRecord, type EnterpriseIntegrationConfig, EnterpriseSystemIntegrator, type EnterpriseSystemType, FederatedAggregator, type IntegrationStats, LakehouseQualityPipeline, type LedgerEntry, type LoopResult, type MaintenanceDirectives, type PipelineValidationResult, PulseNet, type PulseNetOptions, type QualityRule, type QualityRuleType, type QuarantinedRecord, type RepairResult, type RubricCheck, type RubricCheckId, type RubricConfig, type ScdRecord, type TableMaintenanceStats, type ValidationResult, type VerifyAndRepairOptions, type VerifyResult, appendLedgerLine, computeRecordHash, formatLedgerEntry, loadRubric, repairPayload, validateRubric, verifyAndRepairLoop, verifyPayload };
+type DataClassification = 'public' | 'internal' | 'confidential' | 'restricted';
+interface LineageMetadata {
+    datasetId: string;
+    sourceUri: string;
+    owner: string;
+    classification: DataClassification;
+    retentionDays: number;
+    allowRawPii?: boolean;
+}
+interface GovernanceAuditOptions {
+    cohortField: string;
+    outcomeField: string;
+    minParityRatio?: number;
+    maxRetentionDays?: number;
+}
+interface GovernancePolicy {
+    maxRetentionDays: number;
+    minParityRatio: number;
+    piiFieldPatterns: RegExp[];
+}
+interface GovernanceFinding {
+    control: 'lineage_metadata' | 'pii_redaction' | 'retention_policy' | 'cohort_parity';
+    message: string;
+    nextAction: string;
+}
+interface GovernanceAuditReport {
+    datasetId: string;
+    passed: boolean;
+    controlsTotal: number;
+    controlsPassed: number;
+    parityRatio: number;
+    cohortRates: Record<string, number>;
+    findings: GovernanceFinding[];
+    auditHash: string;
+}
+type PolicyLoaderFn = (lineage: LineageMetadata) => Promise<Partial<GovernancePolicy>> | Partial<GovernancePolicy>;
+declare class DataGovernanceAuditor {
+    private readonly policyLoader?;
+    constructor(policyLoader?: PolicyLoaderFn);
+    audit(records: Record<string, unknown>[], lineage: LineageMetadata, options: GovernanceAuditOptions): Promise<GovernanceAuditReport>;
+}
+declare function auditPipelineGovernance(records: Record<string, unknown>[], lineage: LineageMetadata, options: GovernanceAuditOptions): Promise<GovernanceAuditReport>;
+
+export { type CheckEvaluation, type CheckKind, DEFAULT_RUBRIC_PATH, type DataClassification, DataGovernanceAuditor, type DeliveryStatus, type DeltaTablePlan, type DispatchResult, type EnrichedRecord, type EnterpriseIntegrationConfig, EnterpriseSystemIntegrator, type EnterpriseSystemType, FederatedAggregator, type GovernanceAuditOptions, type GovernanceAuditReport, type GovernanceFinding, type GovernancePolicy, type IntegrationStats, LakehouseQualityPipeline, type LedgerEntry, type LineageMetadata, type LoopResult, type MaintenanceDirectives, type PipelineValidationResult, type PolicyLoaderFn, PulseNet, type PulseNetOptions, type QualityRule, type QualityRuleType, type QuarantinedRecord, type RepairResult, type RubricCheck, type RubricCheckId, type RubricConfig, type ScdRecord, type TableMaintenanceStats, type ValidationResult, type VerifyAndRepairOptions, type VerifyResult, appendLedgerLine, auditPipelineGovernance, computeRecordHash, formatLedgerEntry, loadRubric, repairPayload, validateRubric, verifyAndRepairLoop, verifyPayload };

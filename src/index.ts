@@ -48,3 +48,13 @@ export type {
   VerifyAndRepairOptions,
   LoopResult,
 } from './verify-repair';
+export { DataGovernanceAuditor, auditPipelineGovernance } from './governance-audit';
+export type {
+  DataClassification,
+  LineageMetadata,
+  GovernanceAuditOptions,
+  GovernancePolicy,
+  GovernanceFinding,
+  GovernanceAuditReport,
+  PolicyLoaderFn,
+} from './governance-audit';
