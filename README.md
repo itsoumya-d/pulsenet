@@ -759,6 +759,13 @@ console.log(report.processedCount, catalog.traceLineage('gold_embeddings').upstr
 
 ---
 
+## Integrating with syncforge
+
+`pulsenet` pairs with [`syncforge`](https://github.com/itsoumya-d/syncforge) (`integrations/pulsenet/`) via its public `/api/stats` and `/api/collect` HTTP/JSON contracts so differentially private `PulseNetPayload` telemetry replicates deterministically across offline CRDT peers while quarantining malformed/duplicate intervals.
+Run `node integrations/pulsenet/example.mjs` from `syncforge`: processes `10/10` fixture records (`rowsSynced: 6`, `rowsQuarantined: 4`, `duplicateSkipped: 1`, `peerBConverged: true`, `collectorStatus: 202`).
+
+---
+
 ## Author & Support
 
 **Soumya Debnath**
