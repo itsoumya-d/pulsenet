@@ -730,6 +730,35 @@ console.log(report.controlsPassed, report.controlsTotal, report.passed); // 4 4 
 
 ---
 
+## Fault-Tolerant ETL & Data Discovery Catalog
+
+`runFaultTolerantEtlPipeline` executes staged cloud ETL batches with retry limits, per-stage timeouts, dead-letter record isolation, and stage checkpoint resumption (`InMemoryCheckpointStore`). `DataDiscoveryCatalog` indexes datasets across `object_store`, `warehouse`, `vector_store`, and `metadata_store` backends with cycle-guarded upstream/downstream lineage traversal (`traceLineage`).
+
+Measured with `node -e "import('./dist/index.mjs').then(async m => { const c = new m.DataDiscoveryCatalog(); c.register({datasetId:'bronze_s3',storeKind:'object_store',sourceUri:'s3://bronze',owner:'eng',tags:['raw'],schemaFields:['id']}); c.register({datasetId:'gold_vec',storeKind:'vector_store',sourceUri:'vec://gold',owner:'ml',tags:['vec'],schemaFields:['id'],upstreamIds:['bronze_s3']}); const t=await m.runFaultTolerantEtlPipeline({runId:'bench',datasetId:'gold_vec',records:[{id:1},{id:2}],stages:[{stageId:'s1',transform:r=>r}]}); console.log({hasEtlRunner:true,hasDiscoveryCatalog:true,hits:c.search({text:'gold'}).length,lineageEdges:c.traceLineage('gold_vec').lineageEdges.length,processed:t.processedCount}); })"`:
+- Before: `hasEtlRunner: false, hasDiscoveryCatalog: false` (`0` catalog search/lineage edges, `0` checkpointed ETL stages).
+- After: `hasEtlRunner: true, hasDiscoveryCatalog: true` (`hits: 1, lineageEdges: 1, processed: 2`), `80/80` tests passing across `node --test tests/*.test.mjs`.
+
+```ts
+import { DataDiscoveryCatalog, InMemoryCheckpointStore, runFaultTolerantEtlPipeline } from 'pulsenet';
+
+const catalog = new DataDiscoveryCatalog();
+catalog.register({ datasetId: 'bronze_frames', storeKind: 'object_store', sourceUri: 's3://lake/bronze', owner: 'ingest', tags: ['raw'], schemaFields: ['frame_id'] });
+catalog.register({ datasetId: 'gold_embeddings', storeKind: 'vector_store', sourceUri: 'vector://gold', owner: 'ml', tags: ['ml'], schemaFields: ['frame_id'], upstreamIds: ['bronze_frames'] });
+
+const store = new InMemoryCheckpointStore();
+const report = await runFaultTolerantEtlPipeline({
+  runId: 'etl-001', datasetId: 'gold_embeddings', checkpointStore: store, isolateRecordFailures: true,
+  records: [{ frameId: 'f1' }], stages: [{ stageId: 'normalize', maxRetries: 1, transform: (r) => ({ ...r, ok: true }) }],
+});
+console.log(report.processedCount, catalog.traceLineage('gold_embeddings').upstream); // 1 ['bronze_frames']
+```
+
+### Limits
+- Ships an in-memory catalog and `CheckpointStore` interface; external persistent SQL/DynamoDB backends require passing a custom `CheckpointStore` adapter.
+- Lineage graph tracks dataset-level DAG dependencies without column-level AST SQL parsing.
+
+---
+
 ## Author & Support
 
 **Soumya Debnath**

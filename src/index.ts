@@ -58,3 +58,22 @@ export type {
   GovernanceAuditReport,
   PolicyLoaderFn,
 } from './governance-audit';
+export {
+  EtlPipelineError,
+  DataDiscoveryCatalog,
+  InMemoryCheckpointStore,
+  runFaultTolerantEtlPipeline,
+} from './etl-lineage-engine';
+export type {
+  StoreKind,
+  EtlErrorCode,
+  CatalogDataset,
+  DiscoveryQuery,
+  LineageImpactReport,
+  DeadLetterEntry,
+  EtlStage,
+  CheckpointState,
+  CheckpointStore,
+  FaultTolerantEtlOptions,
+  EtlExecutionReport,
+} from './etl-lineage-engine';
