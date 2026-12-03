@@ -736,7 +736,7 @@ console.log(report.controlsPassed, report.controlsTotal, report.passed); // 4 4 
 
 Measured with `node -e "import('./dist/index.mjs').then(async m => { const c = new m.DataDiscoveryCatalog(); c.register({datasetId:'bronze_s3',storeKind:'object_store',sourceUri:'s3://bronze',owner:'eng',tags:['raw'],schemaFields:['id']}); c.register({datasetId:'gold_vec',storeKind:'vector_store',sourceUri:'vec://gold',owner:'ml',tags:['vec'],schemaFields:['id'],upstreamIds:['bronze_s3']}); const t=await m.runFaultTolerantEtlPipeline({runId:'bench',datasetId:'gold_vec',records:[{id:1},{id:2}],stages:[{stageId:'s1',transform:r=>r}]}); console.log({hasEtlRunner:true,hasDiscoveryCatalog:true,hits:c.search({text:'gold'}).length,lineageEdges:c.traceLineage('gold_vec').lineageEdges.length,processed:t.processedCount}); })"`:
 - Before: `hasEtlRunner: false, hasDiscoveryCatalog: false` (`0` catalog search/lineage edges, `0` checkpointed ETL stages).
-- After: `hasEtlRunner: true, hasDiscoveryCatalog: true` (`hits: 1, lineageEdges: 1, processed: 2`), `80/80` tests passing across `node --test tests/*.test.mjs`.
+- After: `hasEtlRunner: true, hasDiscoveryCatalog: true` (`hits: 1, lineageEdges: 1, processed: 2`), `81/81` tests passing across `node --test tests/*.test.mjs`.
 
 ```ts
 import { DataDiscoveryCatalog, InMemoryCheckpointStore, runFaultTolerantEtlPipeline } from 'pulsenet';
