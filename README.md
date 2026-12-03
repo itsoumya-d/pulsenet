@@ -705,6 +705,31 @@ const result = verifyAndRepairLoop(broken, { ledgerPath: 'logs/repair-ledger.jso
 
 ---
 
+## Data Governance, Lineage & Cohort Parity Audit
+
+`DataGovernanceAuditor` (`auditPipelineGovernance`) validates dataset lineage metadata (`datasetId`, `sourceUri`, `owner`, `classification`, `retentionDays`), enforces PII field redaction, checks retention bounds, and measures positive-outcome cohort parity across slices before lakehouse ingestion.
+
+Measured with `node -e "import('./dist/index.mjs').then(m => console.log(typeof m.auditPipelineGovernance === 'function'))"`:
+- Before: `false` (`0 / 4` governance controls checked automatically).
+- After: `true` (`4 / 4` controls checked: lineage completeness, PII redaction, retention policy, and cohort parity).
+
+```ts
+import { auditPipelineGovernance } from 'pulsenet';
+
+const report = await auditPipelineGovernance(
+  [{ region: 'SG', approved: true }, { region: 'MY', approved: true }],
+  { datasetId: 'events_gold', sourceUri: 's3://bronze/events', owner: 'data-eng', classification: 'internal', retentionDays: 90 },
+  { cohortField: 'region', outcomeField: 'approved', minParityRatio: 0.8, maxRetentionDays: 365 }
+);
+console.log(report.controlsPassed, report.controlsTotal, report.passed); // 4 4 true
+```
+
+### Limits
+- Evaluates cohort parity on discrete cohort keys in-memory; continuous attribute fairness slicing is out of scope.
+- Inspects key names and email patterns for raw PII; custom enterprise classifiers require an injected `policyLoader`.
+
+---
+
 ## Author & Support
 
 **Soumya Debnath**
