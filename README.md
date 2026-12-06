@@ -766,6 +766,25 @@ Run `node integrations/pulsenet/example.mjs` from `syncforge`: processes `10/10`
 
 ---
 
+## Use it from an agent
+
+Install and run PulseNet from Claude Code, Codex, or Cursor in three steps:
+```bash
+npm ci && npm run build
+mkdir -p ~/.claude/skills && ln -sfn "$(pwd)/skills/pulsenet" ~/.claude/skills/pulsenet
+```
+First prompt to give your agent: `"Use the pulsenet skill to inspect and audit <fixture.json>, preview repairs first, and ask for approval before writing any output files."`
+
+Measured with `node --test tests/agent-skill.test.mjs && npm test`:
+- **Before:** `0` agent skill files (`skills/pulsenet/SKILL.md` missing), `node scripts/pulsenet-agent.mjs` fails with `MODULE_NOT_FOUND` (`0` CLI row-accounting outputs).
+- **After:** `6` documented steps verified end-to-end (`inspect`, `verify`, `audit`, `etl`, approval-gated `repair` dry-run, and `--approve` idempotent write), enforcing `rows_in = rows_out + rows_rejected` (`1 = 0 + 1` -> `1 = 1 + 0` on payload repair; `3 = 2 + 1` on mixed lakehouse/ETL batch) and printing `duration_ms` per command.
+
+### Limits
+- Runs over local JSON fixtures (`--input`) using in-memory `InMemoryCheckpointStore`; remote cloud storage URIs (`gs://`, `s3://`) are audited as metadata rather than streamed directly by the CLI.
+- File writes (`repair --out` / `--ledger`, `etl --out`) are blocked without `--approve`.
+
+---
+
 ## Author & Support
 
 **Soumya Debnath**
