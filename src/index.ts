@@ -77,3 +77,19 @@ export type {
   FaultTolerantEtlOptions,
   EtlExecutionReport,
 } from './etl-lineage-engine';
+export {
+  RegionalCategoryRouter,
+  dispatchRegionalCategoryBatch,
+} from './regional-category-router';
+export type {
+  RegionCode,
+  MeasurementUnit,
+  RegionalCategoryEvent,
+  SubscriberHandler,
+  TopicSubscription,
+  RegionalRouterConfig,
+  DispatchOptions,
+  DeadLetterRecord,
+  DeliveryFailureRecord,
+  RegionalDispatchReport,
+} from './regional-category-router';

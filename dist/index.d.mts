@@ -409,4 +409,61 @@ declare class InMemoryCheckpointStore<T = Record<string, unknown>> implements Ch
 }
 declare function runFaultTolerantEtlPipeline<T = Record<string, unknown>>(options: FaultTolerantEtlOptions<T>): Promise<EtlExecutionReport<T>>;
 
-export { type CatalogDataset, type CheckEvaluation, type CheckKind, type CheckpointState, type CheckpointStore, DEFAULT_RUBRIC_PATH, type DataClassification, DataDiscoveryCatalog, DataGovernanceAuditor, type DeadLetterEntry, type DeliveryStatus, type DeltaTablePlan, type DiscoveryQuery, type DispatchResult, type EnrichedRecord, type EnterpriseIntegrationConfig, EnterpriseSystemIntegrator, type EnterpriseSystemType, type EtlErrorCode, type EtlExecutionReport, EtlPipelineError, type EtlStage, type FaultTolerantEtlOptions, FederatedAggregator, type GovernanceAuditOptions, type GovernanceAuditReport, type GovernanceFinding, type GovernancePolicy, InMemoryCheckpointStore, type IntegrationStats, LakehouseQualityPipeline, type LedgerEntry, type LineageImpactReport, type LineageMetadata, type LoopResult, type MaintenanceDirectives, type PipelineValidationResult, type PolicyLoaderFn, PulseNet, type PulseNetOptions, type QualityRule, type QualityRuleType, type QuarantinedRecord, type RepairResult, type RubricCheck, type RubricCheckId, type RubricConfig, type ScdRecord, type StoreKind, type TableMaintenanceStats, type ValidationResult, type VerifyAndRepairOptions, type VerifyResult, appendLedgerLine, auditPipelineGovernance, computeRecordHash, formatLedgerEntry, loadRubric, repairPayload, runFaultTolerantEtlPipeline, validateRubric, verifyAndRepairLoop, verifyPayload };
+type RegionCode = 'GB' | 'DE' | 'FR' | 'NL' | 'ES' | 'IT';
+type MeasurementUnit = 'ms' | 'count' | 'percent' | 'mm' | 'celsius';
+interface RegionalCategoryEvent {
+    eventId: string;
+    region: RegionCode;
+    category: string;
+    metricName: string;
+    value: number;
+    unit: MeasurementUnit;
+    aiAssisted: boolean;
+    aiConsentGranted: boolean;
+    humanReviewed: boolean;
+    recordedAtIso: string;
+}
+type SubscriberHandler = (event: RegionalCategoryEvent) => Promise<void> | void;
+interface TopicSubscription {
+    topic: string;
+    subscriberId: string;
+    handler: SubscriberHandler;
+}
+interface RegionalRouterConfig {
+    enabledCategories: Partial<Record<RegionCode, string[]>>;
+    subscriberTimeoutMs?: number;
+    subscriptions?: TopicSubscription[];
+}
+interface DispatchOptions {
+    strictSubscribers?: boolean;
+}
+interface DeadLetterRecord {
+    eventId: string;
+    reason: string;
+}
+interface DeliveryFailureRecord {
+    subscriberId: string;
+    eventId: string;
+    error: string;
+}
+interface RegionalDispatchReport {
+    totalEvents: number;
+    publishedCount: number;
+    duplicateSkippedCount: number;
+    deadLetterCount: number;
+    deliveredByTopic: Record<string, number>;
+    deadLetters: DeadLetterRecord[];
+    deliveryFailures: DeliveryFailureRecord[];
+}
+declare class RegionalCategoryRouter {
+    private readonly enabled;
+    private readonly subs;
+    private readonly seenIds;
+    private readonly timeoutMs;
+    constructor(config: RegionalRouterConfig);
+    subscribe(topic: string, subscriberId: string, handler: SubscriberHandler): void;
+    publishBatch(events: RegionalCategoryEvent[], options?: DispatchOptions): Promise<RegionalDispatchReport>;
+}
+declare function dispatchRegionalCategoryBatch(events: RegionalCategoryEvent[], config: RegionalRouterConfig, options?: DispatchOptions): Promise<RegionalDispatchReport>;
+
+export { type CatalogDataset, type CheckEvaluation, type CheckKind, type CheckpointState, type CheckpointStore, DEFAULT_RUBRIC_PATH, type DataClassification, DataDiscoveryCatalog, DataGovernanceAuditor, type DeadLetterEntry, type DeadLetterRecord, type DeliveryFailureRecord, type DeliveryStatus, type DeltaTablePlan, type DiscoveryQuery, type DispatchOptions, type DispatchResult, type EnrichedRecord, type EnterpriseIntegrationConfig, EnterpriseSystemIntegrator, type EnterpriseSystemType, type EtlErrorCode, type EtlExecutionReport, EtlPipelineError, type EtlStage, type FaultTolerantEtlOptions, FederatedAggregator, type GovernanceAuditOptions, type GovernanceAuditReport, type GovernanceFinding, type GovernancePolicy, InMemoryCheckpointStore, type IntegrationStats, LakehouseQualityPipeline, type LedgerEntry, type LineageImpactReport, type LineageMetadata, type LoopResult, type MaintenanceDirectives, type MeasurementUnit, type PipelineValidationResult, type PolicyLoaderFn, PulseNet, type PulseNetOptions, type QualityRule, type QualityRuleType, type QuarantinedRecord, type RegionCode, type RegionalCategoryEvent, RegionalCategoryRouter, type RegionalDispatchReport, type RegionalRouterConfig, type RepairResult, type RubricCheck, type RubricCheckId, type RubricConfig, type ScdRecord, type StoreKind, type SubscriberHandler, type TableMaintenanceStats, type TopicSubscription, type ValidationResult, type VerifyAndRepairOptions, type VerifyResult, appendLedgerLine, auditPipelineGovernance, computeRecordHash, dispatchRegionalCategoryBatch, formatLedgerEntry, loadRubric, repairPayload, runFaultTolerantEtlPipeline, validateRubric, verifyAndRepairLoop, verifyPayload };

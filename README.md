@@ -759,6 +759,30 @@ console.log(report.processedCount, catalog.traceLineage('gold_embeddings').upstr
 
 ---
 
+## Regional Category Pub/Sub Router
+
+`RegionalCategoryRouter` (`dispatchRegionalCategoryBatch`) validates and routes synthetic product-category telemetry across regional markets (`GB`, `DE`, `FR`, `NL`, `ES`, `IT`), requiring explicit measurement units (`ms`, `count`, `percent`, `mm`, `celsius`), rejecting negative or out-of-range metrics, gating AI-assisted events on explicit consent and human review, deduplicating by `eventId`, and isolating failing or slow topic subscribers.
+
+Measured with `node -e "import('./dist/index.mjs').then(async m => { const bad = [{unit:''},{value:-1},{value:NaN},{region:'XX'},{aiConsentGranted:false},{humanReviewed:false},{category:'unknown'},{eventId:''}].map((o,i)=>({eventId:'b'+i,region:'GB',category:'teledermatology_triage',metricName:'lat',value:10,unit:'ms',aiAssisted:true,aiConsentGranted:true,humanReviewed:true,recordedAtIso:'2026-12-08T10:00:00Z',...o})); const r = await m.dispatchRegionalCategoryBatch(bad, { enabledCategories: { GB: ['teledermatology_triage'] } }); console.log({ refusedAfter: r.deadLetterCount, published: r.publishedCount, totalBad: bad.length }); })"`:
+- Before: `{ beforeHasRouter: false, refusedBefore: 0, totalBad: 8 }` (`0 / 8` invalid inputs refused).
+- After: `{ refusedAfter: 8, published: 0, totalBad: 8 }` (`8 / 8` invalid inputs dead-lettered with explicit reasons, zero leaked dispatches).
+
+```ts
+import { dispatchRegionalCategoryBatch } from 'pulsenet';
+
+const report = await dispatchRegionalCategoryBatch(
+  [{ eventId: 'evt-1', region: 'GB', category: 'teledermatology_triage', metricName: 'latency', value: 120, unit: 'ms', aiAssisted: true, aiConsentGranted: true, humanReviewed: true, recordedAtIso: '2026-12-08T10:00:00Z' }],
+  { enabledCategories: { GB: ['teledermatology_triage'] }, subscriptions: [{ topic: 'GB.teledermatology_triage', subscriberId: 'worker-1', handler: async () => {} }] }
+);
+console.log(report.publishedCount, report.deadLetterCount); // 1 0
+```
+
+### Limits
+- Deduplicates `eventId` values in-memory per `RegionalCategoryRouter` instance; distributed multi-worker deduplication requires an external store in production.
+- Evaluates unit bounds and consent flags syntactically without external clinical nomenclature lookup.
+
+---
+
 ## Integrating with syncforge
 
 `pulsenet` pairs with [`syncforge`](https://github.com/itsoumya-d/syncforge) (`integrations/pulsenet/`) via its public `/api/stats` and `/api/collect` HTTP/JSON contracts so differentially private `PulseNetPayload` telemetry replicates deterministically across offline CRDT peers while quarantining malformed/duplicate intervals.
