@@ -93,3 +93,18 @@ export type {
   DeliveryFailureRecord,
   RegionalDispatchReport,
 } from './regional-category-router';
+export {
+  CohortExperimentError,
+  segmentCustomerCohorts,
+  scoreCustomerPropensity,
+  evaluateCohortExperiment,
+  runCohortExperimentPipeline,
+} from './customer-cohort-experiment';
+export type {
+  CohortSegment,
+  ExperimentVariant,
+  CustomerActivityEvent,
+  CohortProfile,
+  ExperimentEvaluation,
+  CohortExperimentReport,
+} from './customer-cohort-experiment';

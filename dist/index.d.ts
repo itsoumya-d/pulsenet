@@ -466,4 +466,66 @@ declare class RegionalCategoryRouter {
 }
 declare function dispatchRegionalCategoryBatch(events: RegionalCategoryEvent[], config: RegionalRouterConfig, options?: DispatchOptions): Promise<RegionalDispatchReport>;
 
-export { type CatalogDataset, type CheckEvaluation, type CheckKind, type CheckpointState, type CheckpointStore, DEFAULT_RUBRIC_PATH, type DataClassification, DataDiscoveryCatalog, DataGovernanceAuditor, type DeadLetterEntry, type DeadLetterRecord, type DeliveryFailureRecord, type DeliveryStatus, type DeltaTablePlan, type DiscoveryQuery, type DispatchOptions, type DispatchResult, type EnrichedRecord, type EnterpriseIntegrationConfig, EnterpriseSystemIntegrator, type EnterpriseSystemType, type EtlErrorCode, type EtlExecutionReport, EtlPipelineError, type EtlStage, type FaultTolerantEtlOptions, FederatedAggregator, type GovernanceAuditOptions, type GovernanceAuditReport, type GovernanceFinding, type GovernancePolicy, InMemoryCheckpointStore, type IntegrationStats, LakehouseQualityPipeline, type LedgerEntry, type LineageImpactReport, type LineageMetadata, type LoopResult, type MaintenanceDirectives, type MeasurementUnit, type PipelineValidationResult, type PolicyLoaderFn, PulseNet, type PulseNetOptions, type QualityRule, type QualityRuleType, type QuarantinedRecord, type RegionCode, type RegionalCategoryEvent, RegionalCategoryRouter, type RegionalDispatchReport, type RegionalRouterConfig, type RepairResult, type RubricCheck, type RubricCheckId, type RubricConfig, type ScdRecord, type StoreKind, type SubscriberHandler, type TableMaintenanceStats, type TopicSubscription, type ValidationResult, type VerifyAndRepairOptions, type VerifyResult, appendLedgerLine, auditPipelineGovernance, computeRecordHash, dispatchRegionalCategoryBatch, formatLedgerEntry, loadRubric, repairPayload, runFaultTolerantEtlPipeline, validateRubric, verifyAndRepairLoop, verifyPayload };
+type CohortSegment = 'champions' | 'loyal' | 'potential' | 'at_risk' | 'dormant';
+type ExperimentVariant = 'control' | 'treatment';
+interface CustomerActivityEvent {
+    customerId: string;
+    timestampMs: number;
+    amountCents: number;
+    variant?: ExperimentVariant;
+    converted?: boolean;
+}
+interface CohortProfile {
+    customerId: string;
+    recencyDays: number;
+    frequency: number;
+    monetaryCents: number;
+    rfmScore: number;
+    segment: CohortSegment;
+    propensity: number;
+}
+interface ExperimentEvaluation {
+    control: {
+        users: number;
+        conversions: number;
+        conversionRate: number;
+    };
+    treatment: {
+        users: number;
+        conversions: number;
+        conversionRate: number;
+    };
+    absoluteLift: number;
+    relativeLift: number;
+    zScore: number;
+    pValue: number;
+    significant: boolean;
+    sampleRatioMismatch: boolean;
+}
+interface CohortExperimentReport {
+    totalEvents: number;
+    totalCustomers: number;
+    totalSpendCents: number;
+    cohorts: CohortProfile[];
+    experiment: ExperimentEvaluation;
+    durationMs: number;
+}
+declare class CohortExperimentError extends Error {
+    constructor(message: string);
+}
+declare function scoreCustomerPropensity(p: Pick<CohortProfile, 'recencyDays' | 'frequency' | 'monetaryCents'>): number;
+declare function segmentCustomerCohorts(events: CustomerActivityEvent[], referenceNowMs?: number): CohortProfile[];
+declare function evaluateCohortExperiment(assignments: Array<{
+    customerId: string;
+    variant?: ExperimentVariant;
+    converted?: boolean;
+}>, alpha?: number): ExperimentEvaluation;
+declare function runCohortExperimentPipeline(events: CustomerActivityEvent[], options?: {
+    referenceNowMs?: number;
+    significanceAlpha?: number;
+    sink?: {
+        publish: (r: CohortExperimentReport) => Promise<void> | void;
+    };
+}): Promise<CohortExperimentReport>;
+
+export { type CatalogDataset, type CheckEvaluation, type CheckKind, type CheckpointState, type CheckpointStore, CohortExperimentError, type CohortExperimentReport, type CohortProfile, type CohortSegment, type CustomerActivityEvent, DEFAULT_RUBRIC_PATH, type DataClassification, DataDiscoveryCatalog, DataGovernanceAuditor, type DeadLetterEntry, type DeadLetterRecord, type DeliveryFailureRecord, type DeliveryStatus, type DeltaTablePlan, type DiscoveryQuery, type DispatchOptions, type DispatchResult, type EnrichedRecord, type EnterpriseIntegrationConfig, EnterpriseSystemIntegrator, type EnterpriseSystemType, type EtlErrorCode, type EtlExecutionReport, EtlPipelineError, type EtlStage, type ExperimentEvaluation, type ExperimentVariant, type FaultTolerantEtlOptions, FederatedAggregator, type GovernanceAuditOptions, type GovernanceAuditReport, type GovernanceFinding, type GovernancePolicy, InMemoryCheckpointStore, type IntegrationStats, LakehouseQualityPipeline, type LedgerEntry, type LineageImpactReport, type LineageMetadata, type LoopResult, type MaintenanceDirectives, type MeasurementUnit, type PipelineValidationResult, type PolicyLoaderFn, PulseNet, type PulseNetOptions, type QualityRule, type QualityRuleType, type QuarantinedRecord, type RegionCode, type RegionalCategoryEvent, RegionalCategoryRouter, type RegionalDispatchReport, type RegionalRouterConfig, type RepairResult, type RubricCheck, type RubricCheckId, type RubricConfig, type ScdRecord, type StoreKind, type SubscriberHandler, type TableMaintenanceStats, type TopicSubscription, type ValidationResult, type VerifyAndRepairOptions, type VerifyResult, appendLedgerLine, auditPipelineGovernance, computeRecordHash, dispatchRegionalCategoryBatch, evaluateCohortExperiment, formatLedgerEntry, loadRubric, repairPayload, runCohortExperimentPipeline, runFaultTolerantEtlPipeline, scoreCustomerPropensity, segmentCustomerCohorts, validateRubric, verifyAndRepairLoop, verifyPayload };

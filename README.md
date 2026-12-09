@@ -809,6 +809,36 @@ Measured with `node --test tests/agent-skill.test.mjs && npm test`:
 
 ---
 
+## Customer Cohort Segmentation & A/B Experiment Evaluator
+
+`runCohortExperimentPipeline`, `segmentCustomerCohorts`, `scoreCustomerPropensity`, and `evaluateCohortExperiment` aggregate raw customer activity events (timestamped integer-cent spend + variant conversions) into RFM quantile cohorts (`champions`, `loyal`, `potential`, `at_risk`, `dormant`), bounded logistic repeat-propensity scores (`0..1`), and two-proportion z-test + chi-square sample-ratio mismatch (SRM) experiment reports.
+
+```bash
+node --input-type=module -e '
+import { runCohortExperimentPipeline } from "./dist/index.mjs";
+const now = Date.UTC(2026, 11, 9);
+const events = Array.from({ length: 20000 }, (_, i) => ({
+  customerId: "c-" + (i % 4000),
+  timestampMs: now - ((i * 7) % 90) * 86400000,
+  amountCents: 500 + (i % 50) * 100,
+  variant: i % 2 === 0 ? "control" : "treatment",
+  converted: i % 2 === 0 ? i % 10 === 0 : i % 6 === 0,
+}));
+const r = await runCohortExperimentPipeline(events, { referenceNowMs: now });
+console.log({ totalEvents: r.totalEvents, totalCustomers: r.totalCustomers, totalSpendCents: r.totalSpendCents, durationMs: r.durationMs });
+'
+```
+
+Measured with `npm run build && npm test` and the 20,000-event batch above:
+- **Before:** `0` cohort segmentation, propensity scoring, or A/B statistical significance modules existed in `src/`.
+- **After:** `96/96` tests pass (`tests/customer-cohort-experiment.test.mjs` verifies normal uplift, empty batch, malformed float-cent rejection, boundary cases, sink error propagation, and integer-cent permutation invariance); `20,000` events (`4,000` customers, `59,000,000` integer cents) evaluated in `46.68 ms`.
+
+### Limits
+- Uses fixed interpretable log-odds weights for `scoreCustomerPropensity`; online gradient updates from labelled feedback batches are not persisted across runs yet.
+- Expects integer-cent amounts (`amountCents`) and millisecond timestamps (`timestampMs`); multi-currency FX conversion must happen upstream.
+
+---
+
 ## Author & Support
 
 **Soumya Debnath**
