@@ -839,6 +839,13 @@ Measured with `npm run build && npm test` and the 20,000-event batch above:
 
 ---
 
+## Telemetry Failure Triage & LLM Audit Bridge (`llm-control-plane`)
+
+`integrations/llm-control-plane/adapter.ts` triages silent, late, and garbage device readings within a bounded `maxQueueSize` quarantine queue, emits actionable operator alerts, and verifies serialized telemetry summaries via [`llm-control-plane`](https://github.com/itsoumya-d/llm-control-plane)'s public `python3 -m llm_control_plane.cli verify` contract.
+Measured on `integrations/llm-control-plane/fixtures/telemetry-window.json` (`6 / 6` tests passing in `tests/llm-control-plane-bridge.test.mjs`): silent, late, and garbage failure cases handled improve from **`0 / 6 -> 6 / 6`** (`node integrations/llm-control-plane/example.mjs`, `0.126 s`, `totalReadings = accepted + silent + late + garbage` = `9 = 3 + 2 + 2 + 2`). Limits: scores summary telemetry envelopes through the external CLI contract and uses bounded in-memory quarantine eviction without persistent disk WAL storage yet.
+
+---
+
 ## Author & Support
 
 **Soumya Debnath**

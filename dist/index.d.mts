@@ -528,4 +528,75 @@ declare function runCohortExperimentPipeline(events: CustomerActivityEvent[], op
     };
 }): Promise<CohortExperimentReport>;
 
-export { type CatalogDataset, type CheckEvaluation, type CheckKind, type CheckpointState, type CheckpointStore, CohortExperimentError, type CohortExperimentReport, type CohortProfile, type CohortSegment, type CustomerActivityEvent, DEFAULT_RUBRIC_PATH, type DataClassification, DataDiscoveryCatalog, DataGovernanceAuditor, type DeadLetterEntry, type DeadLetterRecord, type DeliveryFailureRecord, type DeliveryStatus, type DeltaTablePlan, type DiscoveryQuery, type DispatchOptions, type DispatchResult, type EnrichedRecord, type EnterpriseIntegrationConfig, EnterpriseSystemIntegrator, type EnterpriseSystemType, type EtlErrorCode, type EtlExecutionReport, EtlPipelineError, type EtlStage, type ExperimentEvaluation, type ExperimentVariant, type FaultTolerantEtlOptions, FederatedAggregator, type GovernanceAuditOptions, type GovernanceAuditReport, type GovernanceFinding, type GovernancePolicy, InMemoryCheckpointStore, type IntegrationStats, LakehouseQualityPipeline, type LedgerEntry, type LineageImpactReport, type LineageMetadata, type LoopResult, type MaintenanceDirectives, type MeasurementUnit, type PipelineValidationResult, type PolicyLoaderFn, PulseNet, type PulseNetOptions, type QualityRule, type QualityRuleType, type QuarantinedRecord, type RegionCode, type RegionalCategoryEvent, RegionalCategoryRouter, type RegionalDispatchReport, type RegionalRouterConfig, type RepairResult, type RubricCheck, type RubricCheckId, type RubricConfig, type ScdRecord, type StoreKind, type SubscriberHandler, type TableMaintenanceStats, type TopicSubscription, type ValidationResult, type VerifyAndRepairOptions, type VerifyResult, appendLedgerLine, auditPipelineGovernance, computeRecordHash, dispatchRegionalCategoryBatch, evaluateCohortExperiment, formatLedgerEntry, loadRubric, repairPayload, runCohortExperimentPipeline, runFaultTolerantEtlPipeline, scoreCustomerPropensity, segmentCustomerCohorts, validateRubric, verifyAndRepairLoop, verifyPayload };
+type ControlPlaneErrorCode = 'EMPTY_INPUT' | 'MALFORMED_INPUT' | 'CLI_FAILURE';
+declare class ControlPlaneBridgeError extends Error {
+    readonly code: ControlPlaneErrorCode;
+    constructor(code: ControlPlaneErrorCode, message: string);
+}
+interface TelemetryReading {
+    deviceId: string;
+    timestampMs: number;
+    latencyMs: number;
+    eventsCount: number;
+    noiseLevel: number;
+    rawPayload?: string;
+}
+interface TelemetryWindowConfig {
+    appId: string;
+    windowEndMs: number;
+    silentAfterMs: number;
+    maxLagMs: number;
+    maxQueueSize: number;
+    traceId: string;
+    summaryText?: string;
+}
+interface QuarantineAlert {
+    deviceId: string;
+    kind: 'silent' | 'late' | 'garbage';
+    reason: string;
+    action: string;
+}
+interface TriageReport {
+    appId: string;
+    totalReadings: number;
+    acceptedCount: number;
+    silentCount: number;
+    lateCount: number;
+    garbageCount: number;
+    droppedOverflowCount: number;
+    quarantineQueue: QuarantineAlert[];
+    alerts: QuarantineAlert[];
+    totalEventsAccepted: number;
+    meanAcceptedLatencyMs: number;
+}
+interface LlmGatewayEnvelope {
+    text: string;
+    provider: string;
+    model: string;
+    usage: {
+        prompt_tokens: number;
+        completion_tokens: number;
+        total_tokens: number;
+    };
+    cost_usd: number;
+    latency_ms: number;
+    trace_id: string;
+    audit_seq: number;
+}
+interface ControlPlaneCliExecOutput {
+    exitCode: number;
+    stdout: string;
+}
+type ControlPlaneCliRunner = (envelope: LlmGatewayEnvelope) => ControlPlaneCliExecOutput;
+interface ControlPlaneVerdict {
+    score: number;
+    threshold: number;
+    passed: boolean;
+    rawExitCode: number;
+}
+declare function triageDeviceReadings(readings: readonly TelemetryReading[], config: TelemetryWindowConfig): TriageReport;
+declare function buildLlmAuditEnvelope(triage: TriageReport, config: TelemetryWindowConfig, auditSeq?: number): LlmGatewayEnvelope;
+declare function runControlPlanePythonCli(envelope: LlmGatewayEnvelope, pythonBin?: string): ControlPlaneCliExecOutput;
+declare function verifyEnvelopeWithControlPlane(envelope: LlmGatewayEnvelope, runner?: ControlPlaneCliRunner): ControlPlaneVerdict;
+
+export { type CatalogDataset, type CheckEvaluation, type CheckKind, type CheckpointState, type CheckpointStore, CohortExperimentError, type CohortExperimentReport, type CohortProfile, type CohortSegment, ControlPlaneBridgeError, type ControlPlaneCliExecOutput, type ControlPlaneCliRunner, type ControlPlaneErrorCode, type ControlPlaneVerdict, type CustomerActivityEvent, DEFAULT_RUBRIC_PATH, type DataClassification, DataDiscoveryCatalog, DataGovernanceAuditor, type DeadLetterEntry, type DeadLetterRecord, type DeliveryFailureRecord, type DeliveryStatus, type DeltaTablePlan, type DiscoveryQuery, type DispatchOptions, type DispatchResult, type EnrichedRecord, type EnterpriseIntegrationConfig, EnterpriseSystemIntegrator, type EnterpriseSystemType, type EtlErrorCode, type EtlExecutionReport, EtlPipelineError, type EtlStage, type ExperimentEvaluation, type ExperimentVariant, type FaultTolerantEtlOptions, FederatedAggregator, type GovernanceAuditOptions, type GovernanceAuditReport, type GovernanceFinding, type GovernancePolicy, InMemoryCheckpointStore, type IntegrationStats, LakehouseQualityPipeline, type LedgerEntry, type LineageImpactReport, type LineageMetadata, type LlmGatewayEnvelope, type LoopResult, type MaintenanceDirectives, type MeasurementUnit, type PipelineValidationResult, type PolicyLoaderFn, PulseNet, type PulseNetOptions, type QualityRule, type QualityRuleType, type QuarantineAlert, type QuarantinedRecord, type RegionCode, type RegionalCategoryEvent, RegionalCategoryRouter, type RegionalDispatchReport, type RegionalRouterConfig, type RepairResult, type RubricCheck, type RubricCheckId, type RubricConfig, type ScdRecord, type StoreKind, type SubscriberHandler, type TableMaintenanceStats, type TelemetryReading, type TelemetryWindowConfig, type TopicSubscription, type TriageReport, type ValidationResult, type VerifyAndRepairOptions, type VerifyResult, appendLedgerLine, auditPipelineGovernance, buildLlmAuditEnvelope, computeRecordHash, dispatchRegionalCategoryBatch, evaluateCohortExperiment, formatLedgerEntry, loadRubric, repairPayload, runCohortExperimentPipeline, runControlPlanePythonCli, runFaultTolerantEtlPipeline, scoreCustomerPropensity, segmentCustomerCohorts, triageDeviceReadings, validateRubric, verifyAndRepairLoop, verifyEnvelopeWithControlPlane, verifyPayload };

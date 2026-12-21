@@ -108,3 +108,21 @@ export type {
   ExperimentEvaluation,
   CohortExperimentReport,
 } from './customer-cohort-experiment';
+export {
+  ControlPlaneBridgeError,
+  triageDeviceReadings,
+  buildLlmAuditEnvelope,
+  runControlPlanePythonCli,
+  verifyEnvelopeWithControlPlane,
+} from '../integrations/llm-control-plane/adapter';
+export type {
+  ControlPlaneErrorCode,
+  TelemetryReading,
+  TelemetryWindowConfig,
+  QuarantineAlert,
+  TriageReport,
+  LlmGatewayEnvelope,
+  ControlPlaneCliExecOutput,
+  ControlPlaneCliRunner,
+  ControlPlaneVerdict,
+} from '../integrations/llm-control-plane/adapter';
