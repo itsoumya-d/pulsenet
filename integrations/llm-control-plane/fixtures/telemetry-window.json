@@ -1,0 +1,76 @@
+{
+  "config": {
+    "appId": "pulsenet-edge-telemetry",
+    "windowEndMs": 1735689600000,
+    "silentAfterMs": 30000,
+    "maxLagMs": 10000,
+    "maxQueueSize": 4,
+    "traceId": "trace-pulsenet-001"
+  },
+  "readings": [
+    {
+      "deviceId": "dev-edge-01",
+      "timestampMs": 1735689598000,
+      "latencyMs": 18,
+      "eventsCount": 42,
+      "noiseLevel": 0.5
+    },
+    {
+      "deviceId": "dev-edge-02",
+      "timestampMs": 1735689595000,
+      "latencyMs": 24,
+      "eventsCount": 31,
+      "noiseLevel": 0.5
+    },
+    {
+      "deviceId": "dev-edge-03",
+      "timestampMs": 1735689590000,
+      "latencyMs": 19,
+      "eventsCount": 15,
+      "noiseLevel": 0.5
+    },
+    {
+      "deviceId": "dev-silent-04",
+      "timestampMs": 1735689540000,
+      "latencyMs": 12,
+      "eventsCount": 5,
+      "noiseLevel": 0.5
+    },
+    {
+      "deviceId": "dev-silent-05",
+      "timestampMs": 1735689500000,
+      "latencyMs": 15,
+      "eventsCount": 3,
+      "noiseLevel": 0.5
+    },
+    {
+      "deviceId": "dev-late-06",
+      "timestampMs": 1735689582000,
+      "latencyMs": 33,
+      "eventsCount": 11,
+      "noiseLevel": 0.5
+    },
+    {
+      "deviceId": "dev-late-07",
+      "timestampMs": 1735689575000,
+      "latencyMs": 29,
+      "eventsCount": 9,
+      "noiseLevel": 0.5
+    },
+    {
+      "deviceId": "dev-garbage-08",
+      "timestampMs": 1735689599000,
+      "latencyMs": -4,
+      "eventsCount": 8,
+      "noiseLevel": 0.5
+    },
+    {
+      "deviceId": "dev-garbage-09",
+      "timestampMs": 1735689599000,
+      "latencyMs": 22,
+      "eventsCount": 7,
+      "noiseLevel": 0.5,
+      "rawPayload": "{broken-json"
+    }
+  ]
+}
