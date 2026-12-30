@@ -3,3 +3,4 @@ dist/*.map
 .DS_Store
 *.db
 server/pulsenet-server
+target/

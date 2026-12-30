@@ -868,3 +868,12 @@ Measured on `integrations/llm-control-plane/fixtures/telemetry-window.json` (`6 
 
 Contributions are accepted under AGPL-3.0-or-later. Full terms: [LICENSING.md](LICENSING.md).
 
+## Native core (Rust)
+
+`rust/evaluate_cohort_experiment` is the Rust version of `evaluateCohortExperiment` in `src/customer-cohort-experiment.ts`. It evaluates control vs treatment conversion lift, pooled two-proportion z-score, p-value significance, and sample ratio mismatch (SRM).
+
+Why native: It runs without a Node runtime, enforces `#![forbid(unsafe_code)]`, and turns malformed inputs or counter overflows into typed `CohortExperimentError` values.
+
+Run its tests: `cd rust && cargo test --all`
+
+Parity: the Rust code and the original give the same answer on all 12 cases of `fixtures/evaluate_cohort_experiment.json`, which `scripts/native_fixtures.mjs` writes by running the original.
