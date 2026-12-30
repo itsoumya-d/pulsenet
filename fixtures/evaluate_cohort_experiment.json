@@ -1,0 +1,3471 @@
+{
+  "unit": "evaluate_cohort_experiment",
+  "source": "src/customer-cohort-experiment.ts:evaluateCohortExperiment",
+  "cases": [
+    {
+      "name": "normal_balanced_significant",
+      "args": [
+        [
+          {
+            "customerId": "c-0",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-1",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-2",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-3",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-4",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-5",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-6",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-7",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-8",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-9",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-10",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-11",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-12",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-13",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-14",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-15",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-16",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-17",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-18",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-19",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-20",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-21",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-22",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-23",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-24",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-25",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-26",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-27",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-28",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-29",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-30",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-31",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-32",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-33",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-34",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-35",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-36",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-37",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-38",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-39",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-40",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-41",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-42",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-43",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-44",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-45",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-46",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-47",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-48",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-49",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-50",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-51",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-52",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-53",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-54",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-55",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-56",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-57",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-58",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-59",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-60",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-61",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-62",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-63",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-64",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-65",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-66",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-67",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-68",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-69",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-70",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-71",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-72",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-73",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-74",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-75",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-76",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-77",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-78",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-79",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-80",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-81",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-82",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-83",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-84",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-85",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-86",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-87",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-88",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-89",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-90",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-91",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-92",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-93",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-94",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-95",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-96",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-97",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-98",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-99",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "t-0",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-1",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-2",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-3",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-4",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-5",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-6",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-7",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-8",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-9",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-10",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-11",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-12",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-13",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-14",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-15",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-16",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-17",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-18",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-19",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-20",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-21",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-22",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-23",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-24",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-25",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-26",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-27",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-28",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-29",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-30",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-31",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-32",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-33",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-34",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-35",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-36",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-37",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-38",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-39",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-40",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-41",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-42",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-43",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-44",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-45",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-46",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-47",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-48",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-49",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-50",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-51",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-52",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-53",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-54",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-55",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-56",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-57",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-58",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-59",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-60",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-61",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-62",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-63",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-64",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-65",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-66",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-67",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-68",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-69",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-70",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-71",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-72",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-73",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-74",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-75",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-76",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-77",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-78",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-79",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-80",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-81",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-82",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-83",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-84",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-85",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-86",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-87",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-88",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-89",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-90",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-91",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-92",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-93",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-94",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-95",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-96",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-97",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-98",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-99",
+            "variant": "treatment",
+            "converted": false
+          }
+        ],
+        0.05
+      ],
+      "expected": {
+        "control": {
+          "users": 100,
+          "conversions": 10,
+          "conversionRate": 0.1
+        },
+        "treatment": {
+          "users": 100,
+          "conversions": 30,
+          "conversionRate": 0.3
+        },
+        "absoluteLift": 0.19999999999999998,
+        "relativeLift": 1.9999999999999998,
+        "zScore": 3.535533905932737,
+        "pValue": 0.0004070354633940454,
+        "significant": true,
+        "sampleRatioMismatch": false
+      }
+    },
+    {
+      "name": "normal_no_lift",
+      "args": [
+        [
+          {
+            "customerId": "c-0",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-1",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-2",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-3",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-4",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-5",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-6",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-7",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-8",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-9",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-10",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-11",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-12",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-13",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-14",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-15",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-16",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-17",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-18",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-19",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-20",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-21",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-22",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-23",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-24",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-25",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-26",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-27",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-28",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-29",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-30",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-31",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-32",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-33",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-34",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-35",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-36",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-37",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-38",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-39",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-40",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-41",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-42",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-43",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-44",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-45",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-46",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-47",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-48",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-49",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "t-0",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-1",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-2",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-3",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-4",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-5",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-6",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-7",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-8",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-9",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-10",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-11",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-12",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-13",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-14",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-15",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-16",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-17",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-18",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-19",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-20",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-21",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-22",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-23",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-24",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-25",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-26",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-27",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-28",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-29",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-30",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-31",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-32",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-33",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-34",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-35",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-36",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-37",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-38",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-39",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-40",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-41",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-42",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-43",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-44",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-45",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-46",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-47",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-48",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-49",
+            "variant": "treatment",
+            "converted": false
+          }
+        ],
+        0.05
+      ],
+      "expected": {
+        "control": {
+          "users": 50,
+          "conversions": 10,
+          "conversionRate": 0.2
+        },
+        "treatment": {
+          "users": 50,
+          "conversions": 10,
+          "conversionRate": 0.2
+        },
+        "absoluteLift": 0,
+        "relativeLift": 0,
+        "zScore": 0,
+        "pValue": 0.999999999,
+        "significant": false,
+        "sampleRatioMismatch": false
+      }
+    },
+    {
+      "name": "normal_negative_lift",
+      "args": [
+        [
+          {
+            "customerId": "c-0",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-1",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-2",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-3",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-4",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-5",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-6",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-7",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-8",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-9",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-10",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-11",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-12",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-13",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-14",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-15",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-16",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-17",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-18",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-19",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-20",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-21",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-22",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-23",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-24",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-25",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-26",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-27",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-28",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-29",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-30",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-31",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-32",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-33",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-34",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-35",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-36",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-37",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-38",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-39",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-40",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-41",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-42",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-43",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-44",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-45",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-46",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-47",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-48",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-49",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-50",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-51",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-52",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-53",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-54",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-55",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-56",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-57",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-58",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-59",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-60",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-61",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-62",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-63",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-64",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-65",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-66",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-67",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-68",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-69",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-70",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-71",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-72",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-73",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-74",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-75",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-76",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-77",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-78",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-79",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "t-0",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-1",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-2",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-3",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-4",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-5",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-6",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-7",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-8",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-9",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-10",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-11",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-12",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-13",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-14",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-15",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-16",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-17",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-18",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-19",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-20",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-21",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-22",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-23",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-24",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-25",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-26",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-27",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-28",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-29",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-30",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-31",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-32",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-33",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-34",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-35",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-36",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-37",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-38",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-39",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-40",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-41",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-42",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-43",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-44",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-45",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-46",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-47",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-48",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-49",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-50",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-51",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-52",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-53",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-54",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-55",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-56",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-57",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-58",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-59",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-60",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-61",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-62",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-63",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-64",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-65",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-66",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-67",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-68",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-69",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-70",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-71",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-72",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-73",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-74",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-75",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-76",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-77",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-78",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-79",
+            "variant": "treatment",
+            "converted": false
+          }
+        ],
+        0.05
+      ],
+      "expected": {
+        "control": {
+          "users": 80,
+          "conversions": 20,
+          "conversionRate": 0.25
+        },
+        "treatment": {
+          "users": 80,
+          "conversions": 8,
+          "conversionRate": 0.1
+        },
+        "absoluteLift": -0.15,
+        "relativeLift": -0.6,
+        "zScore": -2.496751135729437,
+        "pValue": 0.01253371660500291,
+        "significant": true,
+        "sampleRatioMismatch": false
+      }
+    },
+    {
+      "name": "normal_strict_alpha",
+      "args": [
+        [
+          {
+            "customerId": "c-0",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-1",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-2",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-3",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-4",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-5",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-6",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-7",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-8",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-9",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-10",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-11",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-12",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-13",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-14",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-15",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-16",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-17",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-18",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-19",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-20",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-21",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-22",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-23",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-24",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-25",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-26",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-27",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-28",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-29",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-30",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-31",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-32",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-33",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-34",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-35",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-36",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-37",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-38",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-39",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "t-0",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-1",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-2",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-3",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-4",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-5",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-6",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-7",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-8",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-9",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-10",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-11",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-12",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-13",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-14",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-15",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-16",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-17",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-18",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-19",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-20",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-21",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-22",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-23",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-24",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-25",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-26",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-27",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-28",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-29",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-30",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-31",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-32",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-33",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-34",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-35",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-36",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-37",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-38",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-39",
+            "variant": "treatment",
+            "converted": false
+          }
+        ],
+        0.01
+      ],
+      "expected": {
+        "control": {
+          "users": 40,
+          "conversions": 6,
+          "conversionRate": 0.15
+        },
+        "treatment": {
+          "users": 40,
+          "conversions": 14,
+          "conversionRate": 0.35
+        },
+        "absoluteLift": 0.19999999999999998,
+        "relativeLift": 1.3333333333333333,
+        "zScore": 2.065591117977289,
+        "pValue": 0.03886697234603642,
+        "significant": false,
+        "sampleRatioMismatch": false
+      }
+    },
+    {
+      "name": "normal_ignores_unassigned",
+      "args": [
+        [
+          {
+            "customerId": "u1"
+          },
+          {
+            "customerId": "c1",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "t1",
+            "variant": "treatment",
+            "converted": false
+          }
+        ],
+        0.05
+      ],
+      "expected": {
+        "control": {
+          "users": 1,
+          "conversions": 1,
+          "conversionRate": 1
+        },
+        "treatment": {
+          "users": 1,
+          "conversions": 0,
+          "conversionRate": 0
+        },
+        "absoluteLift": -1,
+        "relativeLift": -1,
+        "zScore": -1.414213562373095,
+        "pValue": 0.15729931025241006,
+        "significant": false,
+        "sampleRatioMismatch": false
+      }
+    },
+    {
+      "name": "normal_srm_detected",
+      "args": [
+        [
+          {
+            "customerId": "c-0",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-1",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-2",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-3",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-4",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-5",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-6",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-7",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-8",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-9",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "t-0",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-1",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-2",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-3",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-4",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-5",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-6",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-7",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-8",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-9",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-10",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-11",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-12",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-13",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-14",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-15",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-16",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-17",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-18",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-19",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-20",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-21",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-22",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-23",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-24",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-25",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-26",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-27",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-28",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-29",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-30",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-31",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-32",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-33",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-34",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-35",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-36",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-37",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-38",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-39",
+            "variant": "treatment",
+            "converted": false
+          }
+        ],
+        0.05
+      ],
+      "expected": {
+        "control": {
+          "users": 10,
+          "conversions": 2,
+          "conversionRate": 0.2
+        },
+        "treatment": {
+          "users": 40,
+          "conversions": 8,
+          "conversionRate": 0.2
+        },
+        "absoluteLift": 0,
+        "relativeLift": 0,
+        "zScore": 0,
+        "pValue": 0.999999999,
+        "significant": false,
+        "sampleRatioMismatch": true
+      }
+    },
+    {
+      "name": "empty_assignments",
+      "args": [
+        [],
+        0.05
+      ],
+      "expected": {
+        "control": {
+          "users": 0,
+          "conversions": 0,
+          "conversionRate": 0
+        },
+        "treatment": {
+          "users": 0,
+          "conversions": 0,
+          "conversionRate": 0
+        },
+        "absoluteLift": 0,
+        "relativeLift": 0,
+        "zScore": 0,
+        "pValue": 1,
+        "significant": false,
+        "sampleRatioMismatch": false
+      }
+    },
+    {
+      "name": "zero_control_conversions",
+      "args": [
+        [
+          {
+            "customerId": "c-0",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-1",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-2",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-3",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-4",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-5",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-6",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-7",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-8",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "c-9",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "t-0",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-1",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-2",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-3",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-4",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-5",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-6",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-7",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-8",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-9",
+            "variant": "treatment",
+            "converted": false
+          }
+        ],
+        0.05
+      ],
+      "expected": {
+        "control": {
+          "users": 10,
+          "conversions": 0,
+          "conversionRate": 0
+        },
+        "treatment": {
+          "users": 10,
+          "conversions": 5,
+          "conversionRate": 0.5
+        },
+        "absoluteLift": 0.5,
+        "relativeLift": 0,
+        "zScore": 2.581988897471611,
+        "pValue": 0.009823335994000093,
+        "significant": true,
+        "sampleRatioMismatch": false
+      }
+    },
+    {
+      "name": "limit_srm_threshold_twenty",
+      "args": [
+        [
+          {
+            "customerId": "c-0",
+            "variant": "control",
+            "converted": true
+          },
+          {
+            "customerId": "c-1",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "t-0",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-1",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-2",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-3",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-4",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-5",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-6",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-7",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-8",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-9",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-10",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-11",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-12",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-13",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-14",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-15",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-16",
+            "variant": "treatment",
+            "converted": false
+          },
+          {
+            "customerId": "t-17",
+            "variant": "treatment",
+            "converted": false
+          }
+        ],
+        0.05
+      ],
+      "expected": {
+        "control": {
+          "users": 2,
+          "conversions": 1,
+          "conversionRate": 0.5
+        },
+        "treatment": {
+          "users": 18,
+          "conversions": 9,
+          "conversionRate": 0.5
+        },
+        "absoluteLift": 0,
+        "relativeLift": 0,
+        "zScore": 0,
+        "pValue": 0.999999999,
+        "significant": false,
+        "sampleRatioMismatch": true
+      }
+    },
+    {
+      "name": "duplicate_user_keeps_first_variant_and_or_conversion",
+      "args": [
+        [
+          {
+            "customerId": "dup-1",
+            "variant": "control",
+            "converted": false
+          },
+          {
+            "customerId": "dup-1",
+            "variant": "treatment",
+            "converted": true
+          },
+          {
+            "customerId": "t-1",
+            "variant": "treatment",
+            "converted": false
+          }
+        ],
+        0.05
+      ],
+      "expected": {
+        "control": {
+          "users": 1,
+          "conversions": 1,
+          "conversionRate": 1
+        },
+        "treatment": {
+          "users": 1,
+          "conversions": 0,
+          "conversionRate": 0
+        },
+        "absoluteLift": -1,
+        "relativeLift": -1,
+        "zScore": -1.414213562373095,
+        "pValue": 0.15729931025241006,
+        "significant": false,
+        "sampleRatioMismatch": false
+      }
+    },
+    {
+      "name": "invalid_blank_customer_id",
+      "args": [
+        [
+          {
+            "customerId": "   ",
+            "variant": "control",
+            "converted": true
+          }
+        ],
+        0.05
+      ],
+      "error": "CohortExperimentError"
+    },
+    {
+      "name": "invalid_variant_name",
+      "args": [
+        [
+          {
+            "customerId": "bad-1",
+            "variant": "holdout",
+            "converted": true
+          }
+        ],
+        0.05
+      ],
+      "error": "CohortExperimentError"
+    }
+  ]
+}
